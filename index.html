@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌤️ Weather Dashboard</h1>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search city..." autocomplete="off">
+                <button id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <div class="location-btn-container">
+            <button id="locationBtn" class="location-btn">📍 Use My Location</button>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <div id="weatherContainer" class="weather-container" style="display: none;">
+            <div class="main-weather">
+                <div class="city-info">
+                    <h2 id="cityName"></h2>
+                    <p id="dateTime"></p>
+                </div>
+                <div class="temperature-section">
+                    <div class="temp-display">
+                        <span id="temperature" class="temperature"></span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="weather-condition">
+                        <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon">
+                        <p id="weatherDescription"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">💧</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Humidity</p>
+                        <p id="humidity" class="detail-value"></p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">💨</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Wind Speed</p>
+                        <p id="windSpeed" class="detail-value"></p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">🌊</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Pressure</p>
+                        <p id="pressure" class="detail-value"></p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">👁️</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Visibility</p>
+                        <p id="visibility" class="detail-value"></p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">☀️</div>
+                    <div class="detail-info">
+                        <p class="detail-label">UV Index</p>
+                        <p id="uvIndex" class="detail-value"></p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">💨</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Wind Direction</p>
+                        <p id="windDirection" class="detail-value"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hourly-forecast">
+                <h3>⏰ Hourly Forecast</h3>
+                <div id="hourlyContainer" class="hourly-container"></div>
+            </div>
+
+            <div class="daily-forecast">
+                <h3>📅 7-Day Forecast</h3>
+                <div id="dailyContainer" class="daily-container"></div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
